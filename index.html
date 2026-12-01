@@ -138,14 +138,11 @@ import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gsta
 import { initializeFirestore, persistentLocalCache, persistentSingleTabManager, doc, collection, onSnapshot, setDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const SLOTS=[
-  {id:"kamil",name:"Kamil"},
-  {id:"mateusz",name:"Mateusz"},
-  {id:"pawel",name:"Paweł"},
-  {id:"sabina",name:"Sabina"},
-  {id:"asia",name:"Asia"},
-  {id:"julia",name:"Julia"},
   {id:"adrian",name:"Adrian"},
-  {id:"ela",name:"Ela"}
+  {id:"ilona",name:"Ilona"},
+  {id:"jan",name:"Jan"},
+  {id:"patrycja",name:"Patrycja"},
+  {id:"sabina",name:"Sabina"}
 ];
 const AMOUNTS=[100,200,300,500,1000];
 const nameOf=id=>(SLOTS.find(s=>s.id===id)||{}).name||"?";
@@ -174,7 +171,7 @@ function render(){
     const me=S.me;
     if(me&&me.status==="confirmed"){
       setTag(nameOf(me.slot),"Twoje losowanie jest zatwierdzone. Zachowaj to dla siebie!",{stamp:"Zatwierdzone"});
-    }else if(me&&me.status==="pending"){
+    }else if(me&&me.status=== "pending"){
       setTag(nameOf(me.slot),"Czy to Ty? Jeśli tak, losuj ponownie.");
       if(S.confirmAsk){
         const c=document.createElement("div");c.className="confirm";
@@ -251,10 +248,10 @@ async function confirmDraw(){
     });
   }catch(e){
     console.error(e);
-    if(e&&e.message==="already-taken"){
+    if(e&&e.message=== "already-taken"){
       S.msg="To imię zostało właśnie zatwierdzone przez kogoś innego. Losuj jeszcze raz.";
       try{await setDoc(meRef(),{status:"open",excluded:me.excluded||[]});}catch(_){}
-    }else if(e&&e.code==="permission-denied"){
+    }else if(e&&e.code=== "permission-denied"){
       S.msg="Baza odrzuciła zatwierdzenie (reguły Firestore nie znają tego imienia). Organizator musi zaktualizować reguły.";
     }else{
       S.msg="Nie udało się zatwierdzić ("+((e&&e.code)||"błąd połączenia")+"). Spróbuj jeszcze raz.";
@@ -280,7 +277,7 @@ async function reconcile(){
 }
 
 render();
-if(firebaseConfig.projectId==="WKLEJ"){
+if(firebaseConfig.projectId=== "WKLEJ"){
   S.error="Strona nie jest jeszcze podłączona do Firebase (brak konfiguracji w index.html).";render();
 }else{
   try{
