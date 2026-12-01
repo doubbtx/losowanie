@@ -31,7 +31,7 @@ service cloud.firestore {
     match /votes/{uid} {
       allow read: if true;
       allow create, update: if signedIn() && request.auth.uid == uid
-        && request.request.resource.data.amount in [100, 200, 300, 500, 1000];
+        && request.resource.data.amount in [100, 200, 300, 500, 1000];
       allow delete: if false;
     }
   }
